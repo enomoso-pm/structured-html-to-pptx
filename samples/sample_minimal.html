@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>Sample minimal slides</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #2a2a2a;
+    min-height: 100vh;
+    padding: 20px 0;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .slides-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+  .slide-meta {
+    width: 1280px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    color: #aaa;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: white;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+    font-family: 'Noto Sans JP', sans-serif;
+    color: #1A2538;
+    border: 1px solid #D0D0D0;
+  }
+  .slide-cover {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0;
+  }
+  .cover-top {
+    flex: 1;
+    padding: 100px 70px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: #fff;
+    position: relative;
+  }
+  .cover-top::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 8px;
+    height: 100%;
+    background: #2563EB;
+  }
+  .cover-top .category {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    color: #2563EB;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .cover-top h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 46px;
+    font-weight: 600;
+    color: #0F172A;
+    letter-spacing: 0.02em;
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+  .cover-top .subtitle {
+    font-size: 16px;
+    color: #555;
+    line-height: 1.9;
+    max-width: 820px;
+  }
+  .cover-bottom {
+    padding: 28px 70px;
+    background: #F5F5F4;
+    border-top: 1px solid #D0D0D0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #555;
+  }
+  .cover-bottom .date { font-weight: 500; letter-spacing: 0.08em; }
+  .cover-bottom .org { font-weight: 500; letter-spacing: 0.05em; }
+
+  .slide-page {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 0;
+  }
+  .page-header {
+    padding: 22px 40px 14px;
+    border-bottom: 1px solid #D0D0D0;
+    background: #fff;
+  }
+  .page-header .meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .page-header .item-id {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: #2563EB;
+    font-weight: 600;
+  }
+  .page-header .priority {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    padding: 4px 14px;
+    border: 1px solid #2563EB;
+    color: #2563EB;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+  .page-header .action-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #0F172A;
+    letter-spacing: 0.01em;
+    line-height: 1.4;
+  }
+  .page-header .action-title .em { color: #2563EB; }
+  .page-header .lead-in {
+    margin-top: 6px;
+    font-size: 12px;
+    color: #555;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+  }
+  .page-body {
+    flex: 1;
+    padding: 16px 40px 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: #2563EB;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #0F172A;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #2563EB;
+  }
+  .content-block { margin-bottom: 14px; }
+  .block-heading {
+    font-weight: 600;
+    font-size: 13px;
+    color: #2563EB;
+    margin-bottom: 6px;
+    letter-spacing: 0.02em;
+  }
+  .block-body {
+    font-size: 12px;
+    line-height: 1.85;
+    color: #1A2538;
+    letter-spacing: 0.01em;
+  }
+  .block-body ul { list-style: none; padding-left: 0; }
+  .block-body li {
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 2px;
+  }
+  .block-body li::before {
+    content: '―';
+    position: absolute;
+    left: 0;
+    color: #2563EB;
+    font-weight: 400;
+  }
+  .accent-warn { color: #D97706; font-weight: 500; }
+  .accent-em { color: #2563EB; font-weight: 500; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    flex: 1;
+  }
+  .takeaway {
+    margin-top: 12px;
+    padding: 14px 20px;
+    background: #EFF6FF;
+    border-left: 4px solid #2563EB;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .takeaway .label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: #2563EB;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .takeaway .text {
+    font-size: 13px;
+    color: #0F172A;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+  .diagram {
+    border: 1px solid #D0D0D0;
+    padding: 18px 20px;
+    background: #FAFAFA;
+    margin: 8px 0;
+  }
+  .diagram-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    color: #2563EB;
+    letter-spacing: 0.2em;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .svg-diagram { width: 100%; height: auto; display: block; }
+  .page-footer {
+    padding: 14px 40px;
+    border-top: 1px solid #D0D0D0;
+    background: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    color: #999;
+    letter-spacing: 0.1em;
+  }
+  .page-footer .left { font-weight: 500; }
+  .page-footer .right { font-weight: 600; color: #555; }
+  .info-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .info-table th {
+    background: #F5F5F4;
+    color: #0F172A;
+    font-weight: 600;
+    padding: 8px 14px;
+    text-align: left;
+    border-bottom: 2px solid #2563EB;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+  .info-table td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #E5E5E5;
+    line-height: 1.65;
+    vertical-align: top;
+  }
+  .info-table tr:last-child td { border-bottom: none; }
+  .info-table .row-label {
+    font-weight: 600;
+    color: #2563EB;
+    width: 180px;
+  }
+
+  /* === 5/12 追加分のスタイル ============================================== */
+  .new-512 {
+    color: #DC2626;
+  }
+  .new-512 strong { color: #DC2626; }
+  .date-tag-512 {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 1px 6px;
+    margin: 0 4px 0 2px;
+    background: #FEE2E2;
+    color: #DC2626;
+    border: 1px solid #DC2626;
+    border-radius: 2px;
+    vertical-align: middle;
+    line-height: 1.3;
+  }
+  .new-512-row td {
+    background: #FEF2F2 !important;
+  }
+  .new-512-cell {
+    background: #FEF2F2 !important;
+  }
+
+  /* === オーバーフロー解消: 4段階の圧縮クラス ============ */
+  /* light: 8-15px overflow */
+  .compact-light .page-body { padding: 12px 40px 10px; }
+  .compact-light .content-block { margin-bottom: 10px; }
+  .compact-light .block-body { line-height: 1.7; }
+  .compact-light .info-table td { padding: 6px 12px; line-height: 1.55; }
+  .compact-light .info-table th { padding: 6px 12px; }
+  .compact-light .takeaway { margin-top: 8px; padding: 10px 16px; }
+
+  /* medium: 15-30px overflow */
+  .compact-medium .page-body { padding: 10px 40px 8px; }
+  .compact-medium .content-block { margin-bottom: 8px; }
+  .compact-medium .block-body { line-height: 1.65; }
+  .compact-medium .block-body li { margin-bottom: 1px; }
+  .compact-medium .info-table td { padding: 5px 11px; line-height: 1.5; }
+  .compact-medium .info-table th { padding: 5px 11px; }
+  .compact-medium .takeaway { margin-top: 8px; padding: 10px 16px; }
+  .compact-medium .section-title { margin-bottom: 10px; padding-bottom: 6px; }
+  .compact-medium .section-label { margin-bottom: 8px; }
+
+  /* heavy: 30-60px overflow */
+  .compact-heavy .page-body { padding: 8px 36px 6px; }
+  .compact-heavy .content-block { margin-bottom: 6px; }
+  .compact-heavy .block-body { line-height: 1.55; }
+  .compact-heavy .block-body li { margin-bottom: 0; padding-left: 14px; }
+  .compact-heavy .info-table td { padding: 4px 10px; line-height: 1.45; }
+  .compact-heavy .info-table th { padding: 4px 10px; }
+  .compact-heavy .takeaway { margin-top: 6px; padding: 8px 14px; }
+  .compact-heavy .takeaway .text { line-height: 1.5; }
+  .compact-heavy .section-label { margin-bottom: 6px; }
+  .compact-heavy .section-title { margin-bottom: 8px; padding-bottom: 5px; }
+  .compact-heavy .page-header { padding: 16px 40px 10px; }
+  .compact-heavy .page-header .lead-in { line-height: 1.5; }
+
+  /* extreme: 60+px overflow */
+  .compact-extreme .page-body { padding: 6px 32px 4px; }
+  .compact-extreme .content-block { margin-bottom: 5px; }
+  .compact-extreme .block-body { line-height: 1.45; }
+  .compact-extreme .block-body li { margin-bottom: 0; padding-left: 12px; }
+  .compact-extreme .info-table td { padding: 3px 9px; line-height: 1.4; }
+  .compact-extreme .info-table th { padding: 3px 9px; }
+  .compact-extreme .takeaway { margin-top: 5px; padding: 7px 12px; }
+  .compact-extreme .takeaway .text { line-height: 1.45; }
+  .compact-extreme .section-label { margin-bottom: 4px; }
+  .compact-extreme .section-title { margin-bottom: 6px; padding-bottom: 4px; }
+  .compact-extreme .page-header { padding: 14px 40px 8px; }
+  .compact-extreme .page-header .lead-in { line-height: 1.45; margin-top: 4px; }
+  .compact-extreme .block-heading { margin-bottom: 3px; }
+  .compact-extreme .diagram { padding: 10px 14px; margin: 4px 0; }
+  .compact-extreme .diagram-title { margin-bottom: 6px; }
+
+</style>
+</head>
+<body>
+
+<!-- =========================== Slide 1: Cover =========================== -->
+<div class="slide">
+  <div class="slide-cover">
+  <div class="cover-top">
+    <div class="category">SAMPLE — MINIMAL DECK</div>
+    <h1>サンプル<br>ミニマル資料</h1>
+    <div class="subtitle">structured-html-to-pptx スキルの動作確認用に、<br>主要なレイアウト要素を網羅した3枚のサンプル。</div>
+  </div>
+  <div class="cover-bottom">
+    <div class="date">2026.05.09</div>
+    <div class="org">Sample Co.</div>
+  </div>
+  </div>
+</div>
+
+<!-- =========================== Slide 2: Two-col with diagram =========================== -->
+<div class="slide">
+  <div class="page-header">
+    <div class="meta-row">
+      <div class="item-id">NO.01 — レイアウト確認 / サンプル</div>
+      <div class="priority">【 必須 】</div>
+    </div>
+    <div class="action-title">主要レイアウト要素を <span class="accent-em">2カラム + 図</span> で配置し、<span class="date-tag-512">5/12 確定</span> タグの inline 表示も検証する</div>
+    <div class="lead-in">section-label / section-title / content-block / takeaway / diagram、および inline pill が一枚の中で全部出る構成。</div>
+  </div>
+
+  <div class="page-body">
+    <div class="two-col">
+      <div>
+        <div class="section-label">01 OVERVIEW</div>
+        <div class="section-title">本件の目的・前提</div>
+
+        <div class="content-block">
+          <div class="block-heading">目的</div>
+          <div class="block-body">
+            このサンプルは structured-html-to-pptx スキルがすべての主要要素を正しく描画できるか検証するためのもの。
+          </div>
+        </div>
+
+        <div class="content-block">
+          <div class="block-heading">前提</div>
+          <div class="block-body">
+            <ul>
+              <li>cover / two-col / table の3レイアウトを網羅</li>
+              <li>inline で <span class="accent-em">accent-em</span>・<span class="accent-warn">accent-warn</span>・<span class="date-tag-512">5/12 追加</span> を含む</li>
+              <li>section-title 下罫線・<strong>太字</strong>・bullet "―" もテスト</li>
+              <li>図は SVG → PNG 経由で埋め込む</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="takeaway">
+          <div class="label">KEY POINT</div>
+          <div class="text">これがそのまま PPT で再現できれば、本番のHTML も問題なく変換できる目安になる。</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">02 STRUCTURE</div>
+        <div class="section-title">パイプラインの3フェーズ</div>
+
+        <div class="diagram">
+          <div class="diagram-title">PIPELINE</div>
+          <svg class="svg-diagram" viewBox="0 0 500 320" xmlns="http://www.w3.org/2000/svg">
+            <!-- Box 1: HTML -->
+            <rect x="20" y="40" width="120" height="50" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5" rx="2"/>
+            <text x="80" y="62" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="600">HTML 入力</text>
+            <text x="80" y="80" text-anchor="middle" fill="#555" font-size="10">.slide ベース</text>
+
+            <!-- Arrow 1 -->
+            <line x1="140" y1="65" x2="190" y2="65" stroke="#2563EB" stroke-width="1.5"/>
+            <polygon points="190,60 200,65 190,70" fill="#2563EB"/>
+
+            <!-- Box 2: measure -->
+            <rect x="200" y="20" width="120" height="90" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5" rx="2"/>
+            <text x="260" y="42" text-anchor="middle" fill="#0F172A" font-size="13" font-weight="600">measure</text>
+            <text x="260" y="62" text-anchor="middle" fill="#555" font-size="10">Playwright</text>
+            <text x="260" y="78" text-anchor="middle" fill="#555" font-size="10">DOM walk</text>
+            <text x="260" y="94" text-anchor="middle" fill="#555" font-size="10">→ JSON</text>
+
+            <!-- Arrow 2 -->
+            <line x1="320" y1="65" x2="370" y2="65" stroke="#2563EB" stroke-width="1.5"/>
+            <polygon points="370,60 380,65 370,70" fill="#2563EB"/>
+
+            <!-- Box 3: build -->
+            <rect x="380" y="40" width="100" height="50" fill="#2563EB" stroke="#2563EB" stroke-width="1.5" rx="2"/>
+            <text x="430" y="62" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="600">build</text>
+            <text x="430" y="80" text-anchor="middle" fill="#FFFFFF" font-size="10">.pptx</text>
+
+            <!-- Bottom note -->
+            <line x1="20" y1="180" x2="480" y2="180" stroke="#D0D0D0" stroke-dasharray="3,3"/>
+            <text x="250" y="220" text-anchor="middle" fill="#0F172A" font-size="12" font-weight="600">並列ではなく直列。前段の出力が次段の入力。</text>
+            <text x="250" y="245" text-anchor="middle" fill="#555" font-size="10">中間ファイルは _pptx_build/ に出る (--keep-intermediate で保持)</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <div class="left">SAMPLE / MINIMAL DECK</div>
+    <div class="right">P.2</div>
+  </div>
+</div>
+
+<!-- =========================== Slide 3: info-table =========================== -->
+<div class="slide">
+  <div class="page-header">
+    <div class="meta-row">
+      <div class="item-id">NO.02 — テーブル確認 / サンプル</div>
+      <div class="priority">【 高 】</div>
+    </div>
+    <div class="action-title">表のヘッダー下罫線・行間罫線・rowspan・<span class="new-512">5/12追加</span> インライン pill が全部出るか検証する</div>
+    <div class="lead-in">info-table の代表的な見せ方を1枚で網羅する。新規追加項目には <span class="date-tag-512">5/12 追加</span> タグを挟む。</div>
+  </div>
+
+  <div class="page-body">
+    <table class="info-table">
+      <thead>
+        <tr><th style="width:200px;">区分</th><th style="width:200px;">項目</th><th>内容</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="row-label" rowspan="2">仕様</td>
+          <td class="row-label">基本構成</td>
+          <td>cover slide × 1、two-col + diagram × 1、info-table × 1 の合計3スライド構成。</td>
+        </tr>
+        <tr>
+          <td class="row-label">特殊文字</td>
+          <td>SVG内に <span class="accent-em">⋮</span> や <span class="accent-em">✕</span> を含む場合は CHAR_REPLACEMENTS で代替される (詳しくは convert_svgs.py を参照)。</td>
+        </tr>
+        <tr>
+          <td class="row-label">リスク</td>
+          <td class="row-label">罫線</td>
+          <td>OOXML スキーマ順を守らないと PowerPoint が罫線を出さない。<strong>必ず</strong> reorder_tcPr() を通すこと。</td>
+        </tr>
+        <tr class="new-512-row">
+          <td class="row-label">追加</td>
+          <td class="row-label">新規項目</td>
+          <td>★ <span class="date-tag-512">5/12 追加</span> 行ハイライト (#FEF2F2) と inline pill の組み合わせもこの行で検証。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="page-footer">
+    <div class="left">SAMPLE / MINIMAL DECK</div>
+    <div class="right">P.3</div>
+  </div>
+</div>
+
+</body>
+</html>

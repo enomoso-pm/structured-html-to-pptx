@@ -1,0 +1,22 @@
+# Build artifacts
+_pptx_build/
+*.pptx
+!samples/*.pptx
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
+
+# Output
+*.pdf
+output/
+out/

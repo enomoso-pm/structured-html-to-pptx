@@ -1,0 +1,7 @@
+playwright>=1.40
+python-pptx>=0.6.23
+cairosvg>=2.7
+beautifulsoup4>=4.12
+pillow>=10.0
+lxml>=4.9
+fonttools>=4.40
